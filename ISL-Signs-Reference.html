@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISL Recognition - Sign Reference</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #1b1b22; font-size: 10.2pt; line-height: 1.45; margin: 0;
+  }
+  .bengali, td.bn { font-family: "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif; }
+
+  header.cover { border-bottom: 3px solid #16a34a; padding-bottom: 10px; margin-bottom: 14px; }
+  header.cover h1 { font-size: 22pt; margin: 0 0 2px; letter-spacing: -0.4px; }
+  header.cover h1 .a { color: #ea580c; } header.cover h1 .b { color: #111; }
+  header.cover h1 .c { color: #16a34a; }
+  header.cover .sub { color: #52525b; font-size: 10.5pt; }
+  header.cover .meta { margin-top: 8px; font-size: 9pt; color: #71717a; }
+
+  h2 { font-size: 14pt; margin: 20px 0 4px; padding-bottom: 4px; border-bottom: 2px solid #e4e4e7; }
+  h2 .tag {
+    display: inline-block; font-size: 8.5pt; font-weight: 700; color: #fff;
+    background: #16a34a; border-radius: 4px; padding: 2px 7px; margin-right: 8px;
+    vertical-align: 2px; letter-spacing: 0.3px;
+  }
+  h2.m2 .tag { background: #ea580c; }
+  h2.m3 .tag { background: #7c3aed; }
+  h2 .count { float: right; font-size: 9pt; font-weight: 400; color: #71717a; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.6px;
+    color: #52525b; background: #f4f4f5; border-bottom: 1.5px solid #d4d4d8; padding: 6px 8px;
+  }
+  td { padding: 5px 8px; border-bottom: 1px solid #ececef; vertical-align: middle; }
+  tbody tr:nth-child(even) td { background: #fafafa; }
+  td.en { font-weight: 600; white-space: nowrap; }
+  td.bn { font-size: 13pt; white-space: nowrap; }
+  td.big { font-size: 15pt; font-weight: 700; text-align: center; width: 44px; color: #111; }
+  td.hold { text-align: center; color: #71717a; white-space: nowrap; }
+  td.how { color: #3f3f46; }
+
+  .note {
+    background: #f8fafc; border-left: 4px solid #0ea5e9; padding: 8px 12px;
+    margin: 10px 0; font-size: 9.3pt; border-radius: 0 4px 4px 0;
+  }
+  .note.warn { background: #fff7ed; border-left-color: #f97316; }
+  .note b { color: #111; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  .note li { margin: 2px 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+    background: #f4f4f5; padding: 1px 5px; border-radius: 3px;
+  }
+  .runbox {
+    background: #18181b; color: #e4e4e7; padding: 9px 12px; border-radius: 5px;
+    font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; margin: 8px 0;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .keys span {
+    display: inline-block; border: 1px solid #d4d4d8; border-bottom-width: 2px;
+    border-radius: 4px; padding: 1px 7px; margin-right: 4px; font-weight: 700; font-size: 9pt;
+  }
+  .pagebreak { page-break-before: always; }
+  footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #e4e4e7;
+            font-size: 8.5pt; color: #a1a1aa; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1><span class="a">INDIAN</span> <span class="b">SIGN</span> <span class="c">LANGUAGE</span> - Sign Reference</h1>
+  <div class="sub">Every sign the real-time detector recognises, with its English, Bengali
+      (<span class="bengali">বাংলা</span>) and Hindi (<span class="bengali">हिन्दी</span>) output.</div>
+  <div class="meta">SPARC &middot; Team NAMO NIRVANA &middot; SIH25247 &middot;
+      generated from <code>realtime-detection.py</code></div>
+</header>
+
+<div class="note">
+  <b>Running the app</b>
+  <div class="runbox">$env:PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION="python"; python realtime-detection.py</div>
+  <div class="keys">
+    <b>Voice language first:</b> <span>7</span> English &nbsp; <span>8</span> Bengali &nbsp;
+    <span>9</span> Hindi<br><br>
+    <b>Then the mode:</b> <span>1</span> Words &nbsp; <span>2</span> Numbers &nbsp;
+    <span>3</span> Alphabets<br><br>
+    <b>While running:</b> <span>M</span> change mode &nbsp; <span>V</span> change voice &nbsp;
+    <span>Q</span> quit
+  </div>
+  <ul>
+    <li>The attached <b>external USB camera</b> is always used; the built-in laptop camera is never opened.
+        Run <code>python realtime-detection.py --list-cameras</code> to see what was detected.</li>
+    <li>Hold a sign steady for its hold time, then a <b>3-second buffer</b> runs before the next sign is read.
+        To repeat the same sign, drop it and form it again.</li>
+    <li>On start-up the app asks which language to speak in - <b>7</b> English, <b>8</b> Bengali or
+        <b>9</b> Hindi - and the caption shows English plus that language.</li>
+    <li>Windows has no Bengali or Hindi voice, so those are spoken from neural voice clips stored in
+        <code>speech-audio/</code>. They play offline; regenerate them with
+        <code>python generate-speech-audio.py</code>.</li>
+  </ul>
+</div>
+
+<h2><span class="tag">MODE 1</span>Words and Phrases<span class="count">26 signs</span></h2>
+<div class="note">
+  In the on-screen overlay your <b>left hand is drawn blue</b> and your <b>right hand green</b>.
+  The descriptions below use left/right accordingly. Detection runs in priority order, so head
+  movements are tested before hand shapes.
+</div>
+<table>
+  <thead><tr><th>How to sign it</th><th>English</th><th>Bengali</th><th>Hindi</th><th>Hold</th></tr></thead>
+  <tbody>
+<tr><td class='how'>Both palms pressed together in front of the chest (prayer hands).</td><td class='en'>Namaste</td><td class='bn'>নমস্কার</td><td class='bn'>नमस्ते</td><td class='hold'>0.4 s</td></tr>
+<tr><td class='how'>Both hands brought together in front of the face so they overlap, forming a roof.</td><td class='en'>I want to go home</td><td class='bn'>আমি বাড়ি যেতে চাই</td><td class='bn'>मुझे घर जाना है</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left thumb raised above the eyebrows, with the left hand above shoulder level.</td><td class='en'>I am Indian</td><td class='bn'>আমি ভারতীয়</td><td class='bn'>मैं भारतीय हूँ</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching the nose.</td><td class='en'>Female</td><td class='bn'>মহিলা</td><td class='bn'>महिला</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching the lips.</td><td class='en'>Male</td><td class='bn'>পুরুষ</td><td class='bn'>पुरुष</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left fist held against the centre of the chest.</td><td class='en'>Sorry</td><td class='bn'>দুঃখিত</td><td class='bn'>माफ़ कीजिए</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left index finger touching the ear.</td><td class='en'>Listen / Hear it</td><td class='bn'>শোনো</td><td class='bn'>सुनो</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left index finger pointing at your own upper chest.</td><td class='en'>Me</td><td class='bn'>আমি</td><td class='bn'>मैं</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching the stomach.</td><td class='en'>Hungry</td><td class='bn'>আমার খিদে পেয়েছে</td><td class='bn'>मुझे भूख लगी है</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching the chin.</td><td class='en'>Thank you</td><td class='bn'>ধন্যবাদ</td><td class='bn'>धन्यवाद</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Middle finger touching the shoulder on the same side as the hand.</td><td class='en'>Sibling</td><td class='bn'>ভাইবোন</td><td class='bn'>भाई-बहन</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Right-hand middle finger touching the opposite (left) shoulder.</td><td class='en'>Welcome</td><td class='bn'>স্বাগতম</td><td class='bn'>स्वागत है</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching anywhere across the shoulder-width region.</td><td class='en'>I want Doctor</td><td class='bn'>আমার ডাক্তার দরকার</td><td class='bn'>मुझे डॉक्टर चाहिए</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Right hand brought up to the mouth.</td><td class='en'>i want water</td><td class='bn'>আমি জল চাই</td><td class='bn'>मुझे पानी चाहिए</td><td class='hold'>0.8 s</td></tr>
+<tr><td class='how'>Right-hand fingertips resting on the left forearm.</td><td class='en'>My name is</td><td class='bn'>আমার নাম</td><td class='bn'>मेरा नाम है</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Right index finger pointing to the eye.</td><td class='en'>Blind</td><td class='bn'>অন্ধ</td><td class='bn'>अंधा</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Index finger placed on the right cheek (second way to sign Blind).</td><td class='en'>Blind</td><td class='bn'>অন্ধ</td><td class='bn'>अंधा</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Left hand touching the right elbow.</td><td class='en'>Strong</td><td class='bn'>শক্তিশালী</td><td class='bn'>मज़बूत</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Both hands closed into fists in front of the chest (boxing stance).</td><td class='en'>Difficult</td><td class='bn'>কঠিন</td><td class='bn'>कठिन</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Both thumbs up.</td><td class='en'>are you okay ?</td><td class='bn'>তুমি ঠিক আছো?</td><td class='bn'>क्या तुम ठीक हो?</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>One thumb up.</td><td class='en'>Okay</td><td class='bn'>ঠিক আছে</td><td class='bn'>ठीक है</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Thumb pointing down.</td><td class='en'>not agree</td><td class='bn'>আমি একমত নই</td><td class='bn'>मैं सहमत नहीं हूँ</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Open palm raised, wrist below the knuckles.</td><td class='en'>Hello</td><td class='bn'>হ্যালো</td><td class='bn'>हैलो</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Both palms held forward with the fingers extended.</td><td class='en'>Big</td><td class='bn'>বড়</td><td class='bn'>बड़ा</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Nod the head up and down.</td><td class='en'>Yes</td><td class='bn'>হ্যাঁ</td><td class='bn'>हाँ</td><td class='hold'>0.3 s</td></tr>
+<tr><td class='how'>Turn the head left and right.</td><td class='en'>No</td><td class='bn'>না</td><td class='bn'>नहीं</td><td class='hold'>0.3 s</td></tr>
+  </tbody>
+</table>
+
+<div class="pagebreak"></div>
+
+<h2 class="m2"><span class="tag">MODE 2</span>Numbers<span class="count">0 - 9, all supported</span></h2>
+<table>
+  <thead><tr><th>Digit</th><th>Bengali</th><th>Hindi</th><th>Hand shape (one hand)</th></tr></thead>
+  <tbody>
+<tr><td class='big'>0</td><td class='bn'>০  (শূন্য)</td><td class='bn'>०  (शून्य)</td><td class='how'>Closed fist - all fingers folded.</td></tr>
+<tr><td class='big'>1</td><td class='bn'>১  (এক)</td><td class='bn'>१  (एक)</td><td class='how'>Index finger up only.</td></tr>
+<tr><td class='big'>2</td><td class='bn'>২  (দুই)</td><td class='bn'>२  (दो)</td><td class='how'>Index + middle up (V sign).</td></tr>
+<tr><td class='big'>3</td><td class='bn'>৩  (তিন)</td><td class='bn'>३  (तीन)</td><td class='how'>Index + middle + ring up.</td></tr>
+<tr><td class='big'>4</td><td class='bn'>৪  (চার)</td><td class='bn'>४  (चार)</td><td class='how'>Four fingers up, thumb folded in.</td></tr>
+<tr><td class='big'>5</td><td class='bn'>৫  (পাঁচ)</td><td class='bn'>५  (पाँच)</td><td class='how'>All five fingers open.</td></tr>
+<tr><td class='big'>6</td><td class='bn'>৬  (ছয়)</td><td class='bn'>६  (छह)</td><td class='how'>Thumb only up, all fingers folded (thumbs-up).</td></tr>
+<tr><td class='big'>7</td><td class='bn'>৭  (সাত)</td><td class='bn'>७  (सात)</td><td class='how'>Thumb + index extended, apart (L shape).</td></tr>
+<tr><td class='big'>8</td><td class='bn'>৮  (আট)</td><td class='bn'>८  (आठ)</td><td class='how'>Thumb + index + middle up.</td></tr>
+<tr><td class='big'>9</td><td class='bn'>৯  (নয়)</td><td class='bn'>९  (नौ)</td><td class='how'>Thumb and index tips touching (OK pinch), rest folded.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="m3"><span class="tag">MODE 3</span>Alphabets<span class="count">23 of 26 letters</span></h2>
+<div class="note">
+  One hand only - the right hand is used when both are visible. The rules are checked in the order
+  listed, so the first matching shape wins. Letters are shown with the nearest Bengali letter.
+</div>
+<table>
+  <thead><tr><th>Letter</th><th>Bengali</th><th>Hindi</th><th>Hand shape</th></tr></thead>
+  <tbody>
+<tr><td class='big'>F</td><td class='bn'>ফ</td><td class='bn'>फ</td><td class='how'>Thumb and index pinched together, middle + ring + pinky extended.</td></tr>
+<tr><td class='big'>O</td><td class='bn'>ও</td><td class='bn'>ओ</td><td class='how'>All fingers folded into a round O, thumb tip touching the index tip.</td></tr>
+<tr><td class='big'>Y</td><td class='bn'>য়</td><td class='bn'>य</td><td class='how'>Thumb + pinky out, middle three folded (shaka).</td></tr>
+<tr><td class='big'>I</td><td class='bn'>ই</td><td class='bn'>इ</td><td class='how'>Pinky only up, everything else folded.</td></tr>
+<tr><td class='big'>B</td><td class='bn'>ব</td><td class='bn'>ब</td><td class='how'>All four fingers up, thumb folded across the palm.</td></tr>
+<tr><td class='big'>W</td><td class='bn'>ও</td><td class='bn'>व</td><td class='how'>Index + middle + ring up, pinky and thumb folded.</td></tr>
+<tr><td class='big'>R</td><td class='bn'>র</td><td class='bn'>र</td><td class='how'>Index + middle up, crossed or touching each other.</td></tr>
+<tr><td class='big'>H</td><td class='bn'>হ</td><td class='bn'>ह</td><td class='how'>Index + middle extended sideways, not upright.</td></tr>
+<tr><td class='big'>V</td><td class='bn'>ভ</td><td class='bn'>व</td><td class='how'>Index + middle up, spread apart.</td></tr>
+<tr><td class='big'>U</td><td class='bn'>উ</td><td class='bn'>उ</td><td class='how'>Index + middle up, held together.</td></tr>
+<tr><td class='big'>K</td><td class='bn'>ক</td><td class='bn'>क</td><td class='how'>Thumb + index + middle up, ring and pinky folded.</td></tr>
+<tr><td class='big'>L</td><td class='bn'>ল</td><td class='bn'>ल</td><td class='how'>Thumb out and index pointing up (L shape).</td></tr>
+<tr><td class='big'>G</td><td class='bn'>গ</td><td class='bn'>ग</td><td class='how'>Thumb out and index pointing sideways.</td></tr>
+<tr><td class='big'>Q</td><td class='bn'>ক</td><td class='bn'>क़</td><td class='how'>Index finger only, pointing down.</td></tr>
+<tr><td class='big'>D</td><td class='bn'>দ</td><td class='bn'>द</td><td class='how'>Index up with the thumb touching the middle finger.</td></tr>
+<tr><td class='big'>Z</td><td class='bn'>জ</td><td class='bn'>ज़</td><td class='how'>Index up, plain, thumb away from the middle finger.</td></tr>
+<tr><td class='big'>P</td><td class='bn'>প</td><td class='bn'>प</td><td class='how'>Thumb only up with the hand tilted down (wrist above the knuckles).</td></tr>
+<tr><td class='big'>A</td><td class='bn'>অ</td><td class='bn'>अ</td><td class='how'>Thumb only up, hand upright - or a fist with the thumb out to the side.</td></tr>
+<tr><td class='big'>X</td><td class='bn'>ক্স</td><td class='bn'>क्स</td><td class='how'>Index finger hooked like a claw, everything else folded.</td></tr>
+<tr><td class='big'>C</td><td class='bn'>চ</td><td class='bn'>च</td><td class='how'>Thumb out and index curved into a C, rest folded.</td></tr>
+<tr><td class='big'>T</td><td class='bn'>ত</td><td class='bn'>त</td><td class='how'>Fist with the thumb tucked at the index knuckle.</td></tr>
+<tr><td class='big'>S</td><td class='bn'>স</td><td class='bn'>स</td><td class='how'>Fist with the thumb laid across the top of the fingers.</td></tr>
+<tr><td class='big'>E</td><td class='bn'>এ</td><td class='bn'>ए</td><td class='how'>Fist with the fingers bent down and the thumb tucked in.</td></tr>
+  </tbody>
+</table>
+
+<div class="note warn">
+  <b>Known gaps in Mode 3</b>
+  <ul>
+    <li><b>J, M and N are not detected.</b> J needs the pinky's motion arc and a static pinky already
+        returns I; M and N are described in the code comments but no rule ever returns them.</li>
+    <li><b>An open palm (all five fingers) is ignored on purpose</b> - use it as the neutral pose
+        between letters.</li>
+    <li><b>Z is static here</b> - a plain index finger up, not the traced Z.</li>
+    <li><b>A is reachable two ways</b> (thumb-only up, and a fist with the thumb out), so it triggers
+        easily. For S, T or E keep the thumb clearly tucked or laid across the fist.</li>
+  </ul>
+</div>
+
+<footer>
+  Indian Sign Language Recognition &middot; rule-based geometric detector on MediaPipe Holistic
+  &middot; output in English, Bengali and Hindi
+</footer>
+
+</body>
+</html>
