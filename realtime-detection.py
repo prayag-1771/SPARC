@@ -47,7 +47,7 @@ SETUP_HELP = """
   Create the project environment once:
 
       python -m venv .venv
-      .\\.venv\\Scripts\\python -m pip install -r requirements-local.txt
+      .\\.venv\\Scripts\\python -m pip install -r requirements.txt
 
   Then run the app the usual way; it picks up .venv automatically.
 """

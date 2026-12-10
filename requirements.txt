@@ -1,9 +1,33 @@
-fastapi==0.100.1
-uvicorn==0.23.1
-python-multipart==0.0.6
-numpy==1.25.1
-opencv-python-headless
-mediapipe==0.10.32
-pyttsx3==2.90
-# We are omitting tensorflow & keras for Vercel deployment to fit the 250MB limit
-# This deployment will use the geometric rules (realtime-detection.py) instead of the LSTM model.
+# Dependencies for realtime-detection.py  (Windows 10/11, Python 3.11)
+#
+# Install into the project's own virtual environment:
+#     python -m venv .venv
+#     .\.venv\Scripts\python -m pip install -r requirements.txt
+#
+# realtime-detection.py picks .venv up automatically, so it is started with
+#     $env:PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION="python"; python realtime-detection.py
+
+# Keep mediapipe at 0.10.21. Newer releases removed the legacy "solutions"
+# API - Holistic, drawing_utils, FACEMESH_CONTOURS - which every gesture
+# detector here depends on. mediapipe also brings in numpy<2, protobuf 4.x
+# and opencv-contrib-python (with GUI support for cv2.imshow).
+mediapipe==0.10.21
+
+# Camera device names, so the external USB camera is always chosen and the
+# built-in laptop camera is never opened.
+pygrabber==0.2
+
+# Bengali and Hindi rendering: harfbuzz does the shaping (conjuncts and
+# matras), freetype rasterises the glyphs. Without these the app falls back to
+# romanised text, so they are recommended but not mandatory.
+uharfbuzz==0.56.0
+freetype-py==2.5.1
+
+# Voice output. English is spoken through Windows SAPI via pywin32, which
+# pyttsx3 installs; pyttsx3 itself is only a fallback.
+pyttsx3==2.99
+
+# Only needed to (re)generate the Bengali and Hindi speech clips with
+# generate-speech-audio.py. The app itself plays the clips offline and does
+# not need this package.
+edge-tts>=7.2.8

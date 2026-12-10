@@ -3,12 +3,6 @@
 
 ---
 
-**Problem Statement ID:** SIH25247  
-**Theme:** Miscellaneous | **Category:** Hardware  
-**Smart India Hackathon 2025**
-
----
-
 ## 🚀 Project Overview
 
 **SPARC** is a specialized **Indian Sign Language (ISL) Recognition System**. It is designed to interpret the complex, dynamic, and bimanual gestures unique to ISL, translating them into text/speech in real-time.
@@ -24,7 +18,11 @@ Unlike generic sign language models, SPARC focuses specifically on the **tempora
 
 ## 🧠 Advanced ISL Model Architecture
 
-This repository implements a multi-stage deep learning pipeline, evolving from standard LSTMs to State-of-the-Art (SOTA) architectures.
+> **Note:** this repository contains the real-time geometric detector (`realtime-detection.py`).
+> The LSTM models, training scripts and dataset described in this section and in
+> *Dataset & Performance* are not included.
+
+The project explored a multi-stage deep learning pipeline, evolving from standard LSTMs to State-of-the-Art (SOTA) architectures.
 
 ### 1. Data Processing Pipeline (`helper_functions.py`)
 *   **Input normalization:** 45 Frames per video (Fixed Size).
@@ -80,36 +78,30 @@ Alongside the AI model, we engineered a **Rule-Based Heuristic Engine** (`realti
 
 ## 📥 Installation
 
+Needs **Windows 10/11**, **Python 3.11** and an **external USB camera**.
+
 1.  **Clone the repository**
-2.  **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
+    ```powershell
+    git clone https://github.com/prayag-1771/SPARC.git
+    cd SPARC
     ```
+2.  **Create the project environment and install the dependencies** (once per machine):
+    ```powershell
+    python -m venv .venv
+    .\.venv\Scripts\python -m pip install -r requirements.txt
+    ```
+    The detectors need MediaPipe's legacy `solutions` API, which newer releases removed,
+    so `requirements.txt` pins `mediapipe==0.10.21`.
 
 ---
 
 ## 🖥️ Usage Guide
 
-### 1. Run the Main ISL Model (Recommended)
-This uses the LSTM network to recognize dynamic words ("Hello", "How are you").
-```bash
-python deploy-code.py
-```
-
-### 2. Run Geometric Detection Demo
-For checking specific static signs (Namaste, Indian, etc.).
+### Run the Real-Time Detector
 ```powershell
 $env:PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION="python"; python realtime-detection.py
 ```
-
-**First-time setup** (once per machine) - the detectors need MediaPipe's legacy
-`solutions` API, which only exists in `mediapipe <= 0.10.21`, so the demo keeps its
-own pinned environment:
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-local.txt
-```
-`realtime-detection.py` uses `.venv` automatically, so the run command above never changes.
+`realtime-detection.py` switches to `.venv` automatically, so plain `python` works.
 
 **Camera:** the demo always uses the attached external / USB camera and never opens
 the built-in laptop camera. Check what it sees with
@@ -143,13 +135,6 @@ language, `q` quits.
 
 **[ISL-Signs-Reference.pdf](ISL-Signs-Reference.pdf)** lists every sign the detector
 knows, with how to perform it and its English / Bengali / Hindi text.
-
-### 3. Train Your Own Model
-If you want to add new words to the ISL dictionary:
-```bash
-# Prepare data in 'training-data/' folder
-python train-improved-model.py --epochs 100 --augment 5
-```
 
 ---
 
