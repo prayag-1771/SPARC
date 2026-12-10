@@ -1,0 +1,9 @@
+fastapi==0.100.1
+uvicorn==0.23.1
+python-multipart==0.0.6
+numpy==1.25.1
+opencv-python-headless
+mediapipe==0.10.32
+pyttsx3==2.90
+# We are omitting tensorflow & keras for Vercel deployment to fit the 250MB limit
+# This deployment will use the geometric rules (realtime-detection.py) instead of the LSTM model.
